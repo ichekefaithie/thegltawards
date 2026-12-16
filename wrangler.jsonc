@@ -1,0 +1,21 @@
+{
+  "name": "glt-awards-2026",
+  "main": "worker.js",
+  "compatibility_date": "2025-04-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AWARDS",
+        "class_name": "AwardsState"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "AwardsState"
+      ]
+    }
+  ]
+}
