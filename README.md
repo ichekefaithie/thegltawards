@@ -26,7 +26,7 @@ For local admin access, create a `.dev.vars` file containing `ADMIN_KEY=your-loc
 
 ## Deployment
 
-The app runs on Cloudflare Workers, not GitHub Pages. To deploy from this repository, authenticate Wrangler with the Cloudflare account that owns the existing Worker. The checked-in `wrangler.jsonc` describes its Durable Object binding and migration. Keep the existing Worker name and storage namespace; do not delete or recreate its Durable Object. Review the target account and binding before deploying.
+The backend runs on Cloudflare Workers, not GitHub Pages. To deploy from this repository, authenticate Wrangler with the Cloudflare account that owns the existing Worker. The checked-in `wrangler.jsonc` describes its Durable Object binding and migration. Keep the existing Worker name and storage namespace; do not delete or recreate its Durable Object. Review the target account and binding before deploying.
 
 For a new environment, configure `ADMIN_KEY` as a Worker secret using `npx wrangler secret put ADMIN_KEY`. The existing production secret is managed in Cloudflare and is not included in this repository.
 
@@ -34,4 +34,14 @@ For a new environment, configure `ADMIN_KEY` as a Worker secret using `npx wrang
 npm run deploy
 ```
 
-This repository does not contain live nominations, vote records, or the administrator key. Browser-based identity reduces accidental duplicates but is not verified member authentication. No automatic GitHub deployment workflow is configured.
+This repository does not contain live nominations, vote records, or the administrator key. Browser-based identity reduces accidental duplicates but is not verified member authentication. The connected Vercel project builds the frontend on pushes to main.
+
+## Vercel frontend
+
+Vercel builds the HTML from `worker.js` into `dist/index.html`. `/admin` serves the same frontend; `/api/*` is reverse-proxied to the existing Cloudflare Worker. Both domains use the same nominations, votes, and administrator secret. No new database or secret is needed on Vercel. The build does not run Wrangler or deploy to Cloudflare.
+
+```sh
+npm run build
+```
+
+Do not delete or recreate the Cloudflare backend when deploying the frontend.
