@@ -1,4 +1,4 @@
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
 const source = readFileSync(new URL('../worker.js', import.meta.url), 'utf8');
 const match = source.match(/const HTML=("(?:\\.|[^"\\])*");/);
 if (!match) throw new Error('Worker HTML not found');
@@ -7,3 +7,5 @@ if (!html.includes('id="admin-workspace"') || !html.includes('/api/state')) thro
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
 writeFileSync(new URL('../dist/index.html', import.meta.url), html);
 console.log('GLT Awards frontend built successfully');
+
+copyFileSync(new URL('../public/awards-preview.jpg', import.meta.url), new URL('../dist/awards-preview.jpg', import.meta.url));
